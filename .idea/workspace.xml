@@ -5,20 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="33d1b407-1682-48da-8231-cdaccf8aac00" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/myblog/repository/MessageMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2026_11_13_18_43____1.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2026_11_17_10_07____.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/在进行签出之前于_2026_11_13_18_43_取消提交了更改_[更改]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/在进行签出之前于_2026_11_17_10_07_取消提交了更改_[更改]/shelved.patch" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/myblog/config/MyBatisPlusConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/myblog/dto/PageResult.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/myblog/controller/MessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/myblog/controller/MessageController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/myblog/model/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/myblog/model/Message.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/myblog/service/MessageService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/myblog/service/MessageService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/myblog/controller/MessageController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/myblog/controller/MessageController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/myblog/model/Message.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/myblog/model/Message.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/myblog/service/MessageService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/myblog/service/MessageService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
