@@ -29,3 +29,11 @@ export async function deleteArticle(id){
     if(body.code!==0) throw new Error(body.message||"删除失败")
     return body
 }
+
+export async function getArticleSummary(articleId){
+    const {data:body} = await http.post('/ai/articles/summarize', { articleId })
+    if(body.code !== 0){
+        throw new Error(body.message || "生成摘要失败")
+    }
+    return body.data // {summary:"xxx"}
+}

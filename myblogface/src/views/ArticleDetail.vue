@@ -1,26 +1,42 @@
 <template>
   <div v-if="article">
     <h2>{{ article.title }}</h2>
-    <p>{{ article.content }}</p >
+    <p>{{ article.content }}</p>
 
-    <router-link :to="'/edit/' + article.id">
+    <div>
+      <button @click="handleSummarize" :disabled="aiLoading">摘要</button>
+    </div>
+
+    <!-- AI模块UI状态 -->
+    <div v-if="aiLoading">思考中，请稍候……</div>
+    <div v-if="aiErrMsg" style="color:red">{{ aiErrMsg }}</div>
+
+    <!-- AI输出，标注这是建议 -->
+    <div v-if="aiSummary" style="border:1px solid #ccc;padding:8px;margin‑top:10px">
+      <h4>AI摘要</h4>
+      <p>{{ aiSummary }}</p>
+    </div>
+
+    <router‑link :to="'/edit/' + article.id">
       <button>编辑本篇文章</button>
-    </router-link>
+    </router‑link>
     <br>
-    <router-link to="/list">← 返回列表</router-link>
-    <br><br>
-    <button @click="handleDelete">删除文章</button>
+    <router‑link to="/list">返回列表</router‑link>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { getArticleById, deleteArticle } from '../api/articleApi'
+import { useRoute } from 'vue-router'
+import { getArticleById, getArticleSummary } from '../api/articleApi'
 
 const route = useRoute()
-const router = useRouter()
 const article = ref(null)
+
+// AI相关状态
+const aiLoading = ref(false)
+const aiErrMsg = ref("")
+const aiSummary = ref("")
 
 async function loadDetail() {
   const id = route.params.id
@@ -28,19 +44,22 @@ async function loadDetail() {
   article.value = art
 }
 
-async function handleDelete() {
-  const ok = confirm("确定要删除这篇文章吗？此操作不可恢复！")
-  if (!ok) return
-  try {
-    await deleteArticle(article.value.id)
-    alert("删除成功")
-    router.push("/list")
-  } catch (e) {
-    alert("删除失败：" + e.message)
+// 点击按钮，调用AI摘要
+async function handleSummarize(){
+  aiLoading.value = true
+  aiErrMsg.value = ""
+  aiSummary.value = ""
+  try{
+    const res = await getArticleSummary(article.value.id)
+    aiSummary.value = res.summary
+  }catch(err){
+    aiErrMsg.value = "生成摘要失败："+err.message
+  }finally {
+    aiLoading.value = false
   }
 }
 
-onMounted(() => {
+onMounted(()=>{
   loadDetail()
 })
 </script>
